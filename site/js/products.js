@@ -119,6 +119,10 @@ const PRODUCTS = {
     thumb: "img/photos/posing-1.jpg",
     thumbPos: "50% 35%",
     gallery: ["img/photos/posing-1.jpg", "img/photos/posing-2.jpg", "img/photos/posing-3.jpg"],
+    samplePages: [
+      ["img/posing/sample-single.jpg", "Single person: kneeling portraits, page 13"],
+      ["img/posing/sample-couples.jpg", "Couples: side by side and foreheads together, page 30"],
+    ],
     reviews: [
       ["Sekarang mudah nak pose sebab dah ada guide. Sebelum ni pening tak tau nak pose banyak-banyak.", "Diyana Azni"],
       ["Sebagai seorang model, posing guide ni sangat membantu untuk train badan bagi biasa pose. Berguna sangat.", "Shima Nazeera, model"],
@@ -256,6 +260,19 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
           <span class="yt-play" aria-hidden="true"></span>
         </button>
         <figcaption>${esc(title)}</figcaption>
+      </figure>`).join("")}</div>
+    </div>
+  </section>` : ""}
+
+  ${p.samplePages && p.samplePages.length ? `
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="tag reveal">Look inside</div>
+      <h2 class="lp-h2 reveal">Sample <span class="accent">pages.</span></h2>
+      <p class="lp-sample-note reveal">Every page has four poses, each with a short tip in English and Bahasa Melayu. Tap a page to see it full size.</p>
+      <div class="lp-samples">${p.samplePages.map(([src, cap], i) => `<figure class="reveal d${i % 3}">
+        <a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Sample page from the posing guide. ${esc(cap)}" loading="lazy"></a>
+        <figcaption>${esc(cap)}</figcaption>
       </figure>`).join("")}</div>
     </div>
   </section>` : ""}
