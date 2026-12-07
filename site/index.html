@@ -3,75 +3,178 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hanif Z. — Vlog Archive</title>
-  <meta name="description" content="Hanif Zulkifli — documentary filmmaker from Penang, Malaysia. Every vlog, day by day.">
-  <meta property="og:title" content="Hanif Z. — Vlog Archive">
-  <meta property="og:description" content="Every vlog, day by day.">
-  <meta property="og:image" content="https://hanifzulkifli.com/img/hero.jpg">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23141414'/><text x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='38' fill='%23fff'>H</text></svg>">
+  <title>HanifZ. · Documentary Filmmaker & Visual Storyteller</title>
+  <meta name="description" content="Hanif Zulkifli — documentary filmmaker and visual storyteller from Penang, Malaysia. Films on social, cultural and environmental issues.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="js/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="home">
 
-<header class="hero">
-  <!-- Hero photo: site/img/hero.jpg (landscape, ~2400px wide). -->
-  <img class="hero-img" src="img/hero.jpg" alt="Hanif walking along a rocky ridge above a bay" fetchpriority="high">
-  <nav class="topbar">
-    <a class="logo" href="#">Hanif Z.</a>
-    <div class="nav">
-      <a class="pill" href="#archive">Vlog archive</a>
-      <a class="pill" href="#about">About me</a>
-      <a class="pill" href="#contact">Get in touch</a>
-    </div>
-  </nav>
-  <div class="hero-text">
-    <p class="kicker">Documentary filmmaker · Penang, Malaysia</p>
-    <h1>Stories from<br>the road.</h1>
-    <a class="cta" href="#archive">Open the vlog archive <span aria-hidden="true">→</span></a>
-  </div>
-  <p class="caption" id="hero-caption"></p>
-</header>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg"><img src="img/hero.jpg" alt="Hanif walking along a ridge above the sea"></div>
 
-<main class="archive" id="archive">
-  <div class="archive-head">
-    <div>
-      <h2>Vlog Archive</h2>
-      <div class="legend">
-        <span><i class="sw yt"></i>YouTube</span>
-        <span><i class="sw short"></i>Short</span>
-        <span><i class="sw tt"></i>TikTok</span>
-        <span><b>✕</b> no vlog that day</span>
-        <span><b>✓</b> watched</span>
+  <div class="hero-top">
+    <div class="wrap">
+      <div class="clock-card">
+        <div class="where"><i></i> PENANG, MALAYSIA</div>
+        <div class="time" data-clock="full">--:--</div>
+        <div class="date" data-clock="date"></div>
+        <p>Documentary filmmaker telling stories about people, culture and the places they live.</p>
       </div>
     </div>
-    <p class="stats" id="stats"></p>
   </div>
-  <div id="months" aria-live="polite"><p class="loading">Loading the archive…</p></div>
-</main>
 
-<footer class="footer">
-  <section id="about">
-    <h3>About me</h3>
-    <p>Born in a suburb of Penang, Malaysia; studied architecture at UiTM Shah Alam before switching direction to work on visual storytelling. After several years of freelance work, I travel and explore the world.</p>
-    <p>Passionate documentary filmmaker with a deep love for storytelling and the power of visual media. With a keen eye for detail and a strong commitment to capturing authentic narratives, I strive to create thought-provoking films that shed light on important social, cultural, and environmental issues.</p>
-    <h4>Experience</h4>
-    <p>Over the years, I have had the privilege of working on a diverse range of documentary projects, each offering unique insights into the human experience. From exploring the lives of marginalized communities to uncovering untold stories from around the world, my work aims to challenge perspectives and foster empathy among viewers.</p>
-  </section>
-  <section id="contact">
-    <h3>Get in touch</h3>
-    <ul class="links">
-      <li><a href="mailto:mhanifzulkifli@gmail.com">mhanifzulkifli@gmail.com</a></li>
-      <li><a href="https://www.instagram.com/khdpnhanif/" target="_blank" rel="noopener">Instagram — @khdpnhanif</a></li>
-      <li><a href="https://www.youtube.com/@khdpnhanif" target="_blank" rel="noopener">YouTube — Kehadapan Hanif</a></li>
-      <li><a href="https://www.tiktok.com/@khdpnhanif" target="_blank" rel="noopener">TikTok — @khdpnhanif</a></li>
+  <div class="wrap">
+    <div class="hero-intro">
+      <div class="roles">Documentary <b>/</b> Visual storytelling <b>/</b> Travel</div>
+      <div class="scroll-cue"><span></span> Scroll</div>
+    </div>
+    <h1 class="hero-name">HanifZ.</h1>
+  </div>
+</section>
+
+<!-- ============ ABOUT STRIP ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="tag reveal">About</div>
+      <div>
+        <p class="statement reveal">I make documentaries that sit with people long enough to find the <em>real story</em>: social, cultural and environmental stories from Malaysia and beyond.</p>
+        <p class="under-statement reveal d1">Born in a suburb of Penang, trained in architecture at UiTM Shah Alam, now a freelance filmmaker who travels with a camera.
+          <a class="text-link" href="about.html">More about me ↗</a></p>
+        <div class="stats">
+          <div class="stat reveal"><b data-count="595" data-suffix="+">0</b><span>Videos published</span></div>
+          <div class="stat reveal d1"><b data-count="360" data-suffix="K+">0</b><span>Views on YouTube</span></div>
+          <div class="stat reveal d2"><b data-count="15">0</b><span>Years on YouTube (since 2011)</span></div>
+          <div class="stat reveal d3"><b data-count="100" data-suffix="+">0</b><span>Documentaries &amp; client films</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT I DO ============ -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="tag reveal">Services</div>
+        <h2 class="reveal" style="margin-top:16px">What I <em>do</em></h2>
+      </div>
+      <a class="btn-ghost reveal" href="rate-card.html">See rate card →</a>
+    </div>
+    <ul class="services">
+      <li class="reveal"><span class="num">01</span><h3>Documentary</h3><p>Short and long-form documentaries on social, cultural and environmental issues: research, filming and edit.</p></li>
+      <li class="reveal"><span class="num">02</span><h3>Commissioned Films</h3><p>Story-driven films for media companies, NGOs and brands that want something more honest than an ad.</p></li>
+      <li class="reveal"><span class="num">03</span><h3>Travel &amp; Vlog</h3><p>Place-based storytelling from Penang and across the region, shot run-and-gun as a one-person crew.</p></li>
+      <li class="reveal"><span class="num">04</span><h3>Social Content</h3><p>Vertical cut-downs, Reels, Shorts and TikToks made from long-form work for YouTube, Instagram and TikTok.</p></li>
     </ul>
-  </section>
-  <small>© <span id="year"></span> Hanif Zulkifli</small>
-</footer>
+  </div>
+</section>
 
+<!-- ============ MUSIC (Epidemic Sound) ============
+     Settings live in js/main.js → SITE.music (link, track file, title, artist). -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="music reveal" id="music">
+      <div class="music-copy">
+        <div class="tag">The sound of my films</div>
+        <h2>Epidemic <span class="accent">Sound</span></h2>
+        <p>The music in my documentaries and vlogs comes from Epidemic Sound. Music that fits a story, cleared for YouTube, Instagram and TikTok. Press play for a track I keep coming back to.</p>
+        <div class="music-links">
+          <a class="btn music-cta" data-music-link href="https://share.epidemicsound.com/mvyojs" target="_blank" rel="noopener sponsored">Try Epidemic Sound <span class="arrow">→</span></a>
+          <a class="music-site" data-music-link href="https://share.epidemicsound.com/mvyojs" target="_blank" rel="noopener sponsored">epidemicsound.com</a>
+        </div>
+        <p class="music-note">Affiliate link: I may earn a small commission if you sign up, at no extra cost to you.</p>
+      </div>
+      <div class="player" data-player>
+        <div class="player-top">
+          <span class="player-label"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Now playing</span>
+        </div>
+        <div class="player-title" data-music-title>Track title</div>
+        <div class="player-artist"><span data-music-artist>Artist</span> · Epidemic Sound</div>
+        <div class="player-bar" data-seek role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-progress></span></div>
+        <div class="player-time"><span data-cur>0:00</span><span data-dur>0:00</span></div>
+        <div class="player-ctrls">
+          <button type="button" class="pc-skip" data-back aria-label="Back 10 seconds">−10</button>
+          <button type="button" class="pc-play" data-play aria-label="Play">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <button type="button" class="pc-skip" data-fwd aria-label="Forward 10 seconds">+10</button>
+        </div>
+        <p class="player-missing ph-note" hidden>Placeholder: add your track in js/main.js → SITE.music</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SELECTED WORK ============ -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="tag reveal">Selected work</div>
+        <h2 class="reveal" style="margin-top:16px">Stories I've <em>told</em></h2>
+      </div>
+      <a class="btn-ghost reveal" href="https://www.youtube.com/@khdpnhanif" target="_blank" rel="noopener">All films on YouTube ↗</a>
+    </div>
+    <div class="work-grid">
+      <article class="work-card wide reveal" data-yt="riKRKW7E7mk">
+        <img src="https://i.ytimg.com/vi/riKRKW7E7mk/maxresdefault.jpg" alt="A Tamil Muslim family in Kadayanallur" loading="lazy">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <div class="meta"><span class="tag">Documentary · Culture · Tamil Nadu &amp; Penang</span><h3>Tracing Penang's Tamil Muslim roots to Kadayanallur &amp; Tenkasi</h3></div>
+      </article>
+      <article class="work-card narrow reveal d1" data-yt="u6GMcJSGtAc">
+        <img src="https://i.ytimg.com/vi/u6GMcJSGtAc/maxresdefault.jpg" alt="Lopburi, Thailand" loading="lazy">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <div class="meta"><span class="tag">Travel · Thailand</span><h3>Lopburi: Kingdom of Monkey &amp; Sunflower</h3></div>
+      </article>
+      <article class="work-card full reveal" data-yt-list="PLvFLRHSl3EZj-wbYMneVoM6Vmyoh_MfC5">
+        <img src="https://i.ytimg.com/vi/wkhdDlpY-fE/maxresdefault.jpg" alt="The Taj Mahal at sunrise, the finish line of the ride" loading="lazy">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <div class="meta"><span class="tag">Series · 16 episodes · India</span><h3>Royal Ride 4.0: Delhi to the Taj Mahal on Royal Enfields</h3>
+          <p class="series-note">A 16-episode road-trip series through Pushkar, Udaipur, Jodhpur, Jaipur and Agra: scams, breakdowns, desert nights and the people along the way.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTENT CALENDAR BAND ============ -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="band reveal">
+      <div>
+        <div class="tag">Content calendar</div>
+        <h2>Every video, <span class="accent">day by day.</span></h2>
+        <p>Browse everything I've published since June 2022 (YouTube, Shorts and TikTok) laid out on a calendar.</p>
+        <a class="btn" href="calendar/">Open the calendar <span class="arrow">→</span></a>
+      </div>
+      <div class="mini-cal" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT CTA ============ -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="tag">Contact</span>
+      <h2>Let's make<br><em>something true.</em></h2>
+      <p>Have a documentary, series or campaign in mind? I work with media companies, publishers and brands across Malaysia and the region.</p>
+      <div class="cta-row">
+        <a class="btn" href="contact.html">Start a project <span class="arrow">↗</span></a>
+        <a class="btn-ghost" href="contact.html#media-kit">Get the media kit</a>
+        <a class="icon-btn" href="https://www.instagram.com/khdpnhanif/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        <a class="icon-btn" href="https://www.youtube.com/@khdpnhanif" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.75 15.5v-7l6 3.5z"/><rect x="1.5" y="4.5" width="21" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
 </body>
 </html>

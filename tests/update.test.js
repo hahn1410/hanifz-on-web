@@ -10,16 +10,16 @@ const feed = readFileSync(new URL("./fixtures/feed.xml", import.meta.url), "utf8
 
 function makeRoot() {
   const root = mkdtempSync(join(tmpdir(), "site-"));
-  mkdirSync(join(root, "site/data"), { recursive: true });
+  mkdirSync(join(root, "site/calendar/data"), { recursive: true });
   return root;
 }
 
 test("when every source is down, the live videos.json is left untouched", async () => {
   const root = makeRoot();
   const existing = '[{"id":"keep"}]\n';
-  writeFileSync(join(root, "site/data/videos.json"), existing);
+  writeFileSync(join(root, "site/calendar/data/videos.json"), existing);
   const { warnings } = await runUpdate({ config, root, fetchFn: async () => { throw new Error("offline"); }, detect: async () => false });
-  assert.equal(readFileSync(join(root, "site/data/videos.json"), "utf8"), existing);
+  assert.equal(readFileSync(join(root, "site/calendar/data/videos.json"), "utf8"), existing);
   assert.equal(warnings.length, 3);
 });
 
@@ -35,10 +35,10 @@ test("happy path: feed + sheet + TikTok produce a merged videos.json and stores"
   };
   const { warnings } = await runUpdate({ config, root, fetchFn, detect: async (id) => id === "vidBBBBBBB2" });
   assert.deepEqual(warnings, []);
-  const videos = JSON.parse(readFileSync(join(root, "site/data/videos.json"), "utf8"));
+  const videos = JSON.parse(readFileSync(join(root, "site/calendar/data/videos.json"), "utf8"));
   assert.deepEqual(videos.map((v) => [v.id, v.platform]), [["vidAAAAAAA1", "youtube"], ["tt-999", "tiktok"], ["vidBBBBBBB2", "short"]]);
   assert.equal(JSON.parse(readFileSync(join(root, "data/youtube.json"), "utf8")).length, 3);
-  assert.ok(existsSync(join(root, "site/thumbs/tiktok/999.jpg")));
+  assert.ok(existsSync(join(root, "site/calendar/thumbs/tiktok/999.jpg")));
   assert.ok(existsSync(join(root, "data/sheet-cache.json")));
 });
 
@@ -47,14 +47,14 @@ test("sheet down: falls back to the cached sheet rows", async () => {
   mkdirSync(join(root, "data"), { recursive: true });
   writeFileSync(join(root, "data/youtube.json"), JSON.stringify([{ id: "abcdefghijk", title: "t", publishedAt: "2024-01-01T00:00:00Z", isShort: false }]));
   writeFileSync(join(root, "data/sheet-cache.json"), JSON.stringify([{ date: null, link: "https://youtu.be/abcdefghijk", title: null, hide: true, kind: "youtube", videoId: "abcdefghijk" }]));
-  writeFileSync(join(root, "site/data/videos.json"), '[{"id":"old"}]');
+  writeFileSync(join(root, "site/calendar/data/videos.json"), '[{"id":"old"}]');
   const fetchFn = async (url) => {
     if (url.includes("feeds/videos.xml")) return { ok: true, status: 200, text: async () => feed };
     throw new Error("sheet offline");
   };
   const { warnings } = await runUpdate({ config, root, fetchFn, detect: async () => false });
   assert.equal(warnings.length, 1);
-  const ids = JSON.parse(readFileSync(join(root, "site/data/videos.json"), "utf8")).map((v) => v.id);
+  const ids = JSON.parse(readFileSync(join(root, "site/calendar/data/videos.json"), "utf8")).map((v) => v.id);
   assert.ok(!ids.includes("abcdefghijk"), "hidden via cached sheet");
   assert.ok(ids.includes("vidAAAAAAA1"));
 });

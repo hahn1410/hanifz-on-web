@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createWatched } from "../site/js/watched.js";
+import { createWatched } from "../site/calendar/js/watched.js";
 
 function memoryStorage() {
   const m = new Map();

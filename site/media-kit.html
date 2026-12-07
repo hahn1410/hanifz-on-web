@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media kit 2026 · HanifZ.</title>
+  <!--
+    This page IS the media kit. Edit the text here, then rebuild the PDF
+    (see README.md, "Media kit PDF"). Page size is A4.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 0; }
+    :root {
+      --bg: #0c0a09; --card: #1a1511; --line: rgba(255,240,220,.12);
+      --text: #f4eee7; --muted: #a69c91; --accent: #f5a524;
+      --display: "Bricolage Grotesque", system-ui, sans-serif;
+      --body: "Inter", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #3a332d; font-family: var(--body); color: var(--text); }
+    .sheet { width: 210mm; height: 297mm; margin: 24px auto; background: var(--bg); position: relative; overflow: hidden; padding: 16mm 15mm; display: flex; flex-direction: column; }
+    @media print { body { background: var(--bg); } .sheet { margin: 0; break-after: page; } .sheet:last-child { break-after: auto; } }
+    .accent { color: var(--accent); }
+    .tag { font-family: var(--mono); font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .tag::before { content: "( "; } .tag::after { content: " )"; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: .95; }
+    h2 { font-size: 30pt; margin: 4mm 0 6mm; }
+    h3 { font-size: 13pt; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+    p { font-size: 10pt; line-height: 1.55; color: #d9d0c6; }
+    .foot { margin-top: auto; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 8pt; color: var(--muted); padding-top: 6mm; border-top: 1px solid var(--line); }
+
+    /* Page 1: cover */
+    .cover { padding: 0; }
+    .cover .photo { position: absolute; inset: 0; }
+    .cover .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    .cover .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,10,9,.55) 0%, rgba(12,10,9,0) 30%, rgba(12,10,9,.15) 55%, rgba(12,10,9,.96) 82%); }
+    .cover .top, .cover .bottom { position: relative; padding: 15mm; }
+    .cover .top { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-family: var(--display); font-weight: 800; font-size: 16pt; }
+    .logo span { color: var(--accent); }
+    .cover .bottom { margin-top: auto; }
+    .cover h1 { font-size: 64pt; margin: 4mm 0 5mm; }
+    .cover .role { font-size: 13pt; color: var(--text); max-width: 140mm; line-height: 1.4; }
+    .cover .meta { display: flex; gap: 8mm; margin-top: 8mm; font-family: var(--mono); font-size: 8.5pt; color: var(--muted); }
+
+    /* Page 2 */
+    .bio { display: grid; grid-template-columns: 62mm 1fr; gap: 9mm; }
+    .bio .pic { border-radius: 5mm; overflow: hidden; height: 80mm; }
+    .bio .pic img { width: 100%; height: 100%; object-fit: cover; }
+    .bio p + p { margin-top: 3mm; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 9mm 0; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 4mm; padding: 5mm 4mm; }
+    .stat b { display: block; font-family: var(--display); font-weight: 800; font-size: 24pt; color: var(--accent); letter-spacing: -.02em; }
+    .stat span { font-size: 8.5pt; color: var(--muted); line-height: 1.3; display: block; margin-top: 1.5mm; }
+    .services { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; }
+    .services li { list-style: none; border-top: 1px solid var(--line); padding-top: 3.5mm; }
+    .services .n { font-family: var(--mono); font-size: 8pt; color: var(--accent); }
+    .services p { font-size: 9pt; margin-top: 1.5mm; }
+    .platforms { display: flex; gap: 3mm; margin-top: 7mm; flex-wrap: wrap; }
+    .platforms span { font-family: var(--mono); font-size: 8.5pt; border: 1px solid var(--line); border-radius: 99px; padding: 2mm 3.5mm; color: var(--text); }
+
+    /* Page 3 */
+    .work { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+    .work .card { background: var(--card); border: 1px solid var(--line); border-radius: 4mm; overflow: hidden; }
+    .work .card.full { grid-column: 1 / span 2; }
+    .work .card img { width: 100%; height: 38mm; object-fit: cover; display: block; }
+    .work .card.full img { height: 46mm; object-position: 50% 80%; }
+    .work .card div { padding: 4mm; }
+    .work .card .tag { font-size: 7.5pt; }
+    .work .card h3 { margin-top: 2mm; }
+    .work .card p { font-size: 9pt; margin-top: 2mm; }
+    .work .card a { color: var(--accent); text-decoration: none; font-family: var(--mono); font-size: 8pt; display: inline-block; margin-top: 2mm; }
+    .field { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); gap: 4mm; margin-top: 5mm; flex: none; }
+    .field img { width: 100%; height: 40mm; min-width: 0; object-fit: cover; border-radius: 4mm; display: block; }
+
+    /* Page 4 */
+    .rates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+    .rate { background: var(--card); border: 1px solid var(--line); border-radius: 4mm; padding: 5mm; }
+    .rate.featured { border-color: var(--accent); }
+    .rate .pill { font-family: var(--mono); font-size: 7.5pt; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+    .rate h3 { margin: 2mm 0 1.5mm; }
+    .rate .for { font-size: 8.5pt; color: var(--muted); }
+    .rate .amt { font-family: var(--display); font-weight: 800; font-size: 14pt; white-space: nowrap; margin: 4mm 0 3mm; }
+    .rate .amt small { font-family: var(--body); font-weight: 500; font-size: 8pt; color: var(--muted); }
+    .rate ul { list-style: none; font-size: 8.5pt; color: #d9d0c6; }
+    .rate li { padding: 1.3mm 0; border-top: 1px solid var(--line); }
+    .addons { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; margin-top: 7mm; }
+    .addons div { display: flex; justify-content: space-between; font-size: 9pt; padding: 2.3mm 0; border-bottom: 1px solid var(--line); }
+    .addons div span:last-child { font-family: var(--mono); color: var(--accent); }
+    .terms { margin-top: 7mm; display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 8mm; }
+    .terms p { font-size: 8.5pt; color: var(--muted); }
+    .terms b { color: var(--text); font-weight: 600; }
+    .contact { margin-top: 8mm; background: var(--accent); color: #1a1208; border-radius: 5mm; padding: 7mm 8mm; display: flex; justify-content: space-between; align-items: end; }
+    .contact h2 { margin: 0; font-size: 26pt; color: #1a1208; }
+    .contact .lines { text-align: right; font-family: var(--mono); font-size: 9pt; line-height: 1.8; }
+    .contact a { color: #1a1208; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 · COVER ============ -->
+<section class="sheet cover">
+  <div class="photo"><img src="img/photos/portrait-yellow.jpg" alt=""></div>
+  <div class="top"><div class="logo">HanifZ<span>.</span></div><div class="tag">Media kit 2026</div></div>
+  <div class="bottom">
+    <div class="tag">Documentary filmmaker · Penang, Malaysia</div>
+    <h1>Hanif<br>Zulkifli<span class="accent">.</span></h1>
+    <p class="role">Story-driven documentaries, travel series and social content, made as a one-person crew from research to final cut.</p>
+    <div class="meta"><span>hanifzulkifli.com</span><span>@khdpnhanif</span><span>mhanifzulkifli@gmail.com</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 · ABOUT, NUMBERS, SERVICES ============ -->
+<section class="sheet">
+  <div class="tag">About</div>
+  <h2>Hi, I'm <span class="accent">Hanif.</span></h2>
+  <div class="bio">
+    <div class="pic"><img src="img/photos/drone-hands.jpg" alt="Hanif holding a drone"></div>
+    <div>
+      <p>I'm a documentary filmmaker from Penang with a deep love for storytelling. I studied architecture at UiTM Shah Alam before switching to visual storytelling, and I still look at the world the same way: space, light, and how people move through places.</p>
+      <p>After several years of freelance client work, I now travel to make films on social, cultural and environmental issues, from marginalised communities to untold stories across Asia.</p>
+      <p>I research, shoot, fly, record and edit myself, so a production stays small, fast and close to the people in it.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>595+</b><span>Videos published</span></div>
+    <div class="stat"><b>360K+</b><span>Views on YouTube</span></div>
+    <div class="stat"><b>15</b><span>Years on YouTube (since 2011)</span></div>
+    <div class="stat"><b>100+</b><span>Documentaries &amp; client films</span></div>
+  </div>
+
+  <div class="tag">What I offer</div>
+  <ul class="services" style="margin-top:4mm">
+    <li><span class="n">01</span><h3>Documentary</h3><p>Short and long-form documentaries on social, cultural and environmental issues: research, filming and edit.</p></li>
+    <li><span class="n">02</span><h3>Commissioned films</h3><p>Story-driven films for media companies, NGOs and brands that want something more honest than an ad.</p></li>
+    <li><span class="n">03</span><h3>Travel &amp; vlog</h3><p>Place-based storytelling from Penang and across the region, shot run-and-gun as a one-person crew.</p></li>
+    <li><span class="n">04</span><h3>Social content</h3><p>Vertical cut-downs, Reels, Shorts and TikToks made from long-form work.</p></li>
+  </ul>
+
+  <div class="platforms"><span>YouTube · @khdpnhanif</span><span>Instagram · @khdpnhanif</span><span>TikTok · @khdpnhanif</span><span>Languages · Bahasa Melayu &amp; English</span></div>
+
+  <div class="foot"><span>HanifZ. · Media kit 2026</span><span>02</span></div>
+</section>
+
+<!-- ============ PAGE 3 · SELECTED WORK ============ -->
+<section class="sheet">
+  <div class="tag">Selected work</div>
+  <h2>Stories I've <span class="accent">told.</span></h2>
+  <div class="work">
+    <div class="card">
+      <img src="https://i.ytimg.com/vi/riKRKW7E7mk/maxresdefault.jpg" alt="">
+      <div><span class="tag">Documentary · Culture</span><h3>Tracing Penang's Tamil Muslim roots to Kadayanallur &amp; Tenkasi</h3><a href="https://youtu.be/riKRKW7E7mk">youtu.be/riKRKW7E7mk ↗</a></div>
+    </div>
+    <div class="card">
+      <img src="https://i.ytimg.com/vi/u6GMcJSGtAc/maxresdefault.jpg" alt="">
+      <div><span class="tag">Travel · Thailand</span><h3>Lopburi: Kingdom of Monkey &amp; Sunflower</h3><a href="https://youtu.be/u6GMcJSGtAc">youtu.be/u6GMcJSGtAc ↗</a></div>
+    </div>
+    <div class="card full">
+      <img src="https://i.ytimg.com/vi/wkhdDlpY-fE/maxresdefault.jpg" alt="">
+      <div><span class="tag">Series · 16 episodes · India</span><h3>Royal Ride 4.0: Delhi to the Taj Mahal on Royal Enfields</h3>
+        <p>A 16-episode road-trip series through Pushkar, Udaipur, Jodhpur, Jaipur and Agra: scams, breakdowns, desert nights and the people along the way.</p>
+        <a href="https://www.youtube.com/playlist?list=PLvFLRHSl3EZj-wbYMneVoM6Vmyoh_MfC5">Watch the series on YouTube ↗</a></div>
+    </div>
+  </div>
+  <div class="field">
+    <img src="img/photos/ride-enfield.jpg" alt="">
+    <img src="img/photos/drone-convoy.jpg" alt="" style="object-position:50% 20%">
+    <img src="img/photos/editing-hostel.jpg" alt="">
+  </div>
+  <div class="foot"><span>HanifZ. · Media kit 2026</span><span>03</span></div>
+</section>
+
+<!-- ============ PAGE 4 · RATES & CONTACT ============ -->
+<section class="sheet">
+  <div class="tag">Rate card</div>
+  <h2>Working <span class="accent">together.</span></h2>
+  <div class="rates">
+    <div class="rate">
+      <span class="pill">Social</span><h3>Short-form</h3>
+      <p class="for">Reels, Shorts and TikToks for campaigns and launches.</p>
+      <div class="amt">RM 150–300 <small>/ video</small></div>
+      <ul><li>Concept &amp; script</li><li>Half-day shoot</li><li>Edit, captions &amp; music</li><li>Vertical 9:16 delivery</li></ul>
+    </div>
+    <div class="rate featured">
+      <span class="pill">Most requested</span><h3>Documentary short</h3>
+      <p class="for">A 5–15 minute story for YouTube, web or broadcast.</p>
+      <div class="amt">RM 1,500–10,000 <small>/ film</small></div>
+      <ul><li>Research &amp; pre-interviews</li><li>Up to 3 shoot days</li><li>Interviews, B-roll &amp; drone</li><li>Grade &amp; sound mix</li><li>2 revision rounds</li><li>3 social cut-downs</li></ul>
+    </div>
+    <div class="rate">
+      <span class="pill">Series</span><h3>Series &amp; commissions</h3>
+      <p class="for">Multi-episode series, travel shows and long-form docs.</p>
+      <div class="amt">Custom <small>quote</small></div>
+      <ul><li>Development &amp; treatment</li><li>Scouting &amp; travel</li><li>Solo or small-team production</li><li>Broadcaster delivery specs</li></ul>
+    </div>
+  </div>
+
+  <div class="addons">
+    <div><span>Extra shoot day</span><span>RM 550</span></div>
+    <div><span>Drone aerials</span><span>RM 550</span></div>
+    <div><span>Product review</span><span>RM 150–300</span></div>
+    <div><span>Hotel / location review</span><span>Ticket or night stay</span></div>
+    <div><span>Extra social cut-down</span><span>Ask me</span></div>
+    <div><span>Travel outside Penang</span><span>Quoted per project</span></div>
+  </div>
+
+  <div class="terms">
+    <p><b>Quotes.</b> Every project gets a fixed quote after the brief.</p>
+    <p><b>How it works.</b> Brief → treatment → production → delivery.</p>
+    <p><b>Based in Penang,</b> available across Malaysia and the region. Please mention your location in the brief.</p>
+    <p><b>Delivery</b> in every format you need: 16:9, 9:16, 1:1.</p>
+  </div>
+
+  <div class="contact">
+    <h2>Let's make<br>something true.</h2>
+    <div class="lines">
+      <a href="mailto:mhanifzulkifli@gmail.com">mhanifzulkifli@gmail.com</a><br>
+      <a href="https://hanifzulkifli.com">hanifzulkifli.com</a><br>
+      @khdpnhanif · YouTube · IG · TikTok
+    </div>
+  </div>
+  <div class="foot"><span>HanifZ. · Media kit 2026</span><span>04</span></div>
+</section>
+
+</body>
+</html>

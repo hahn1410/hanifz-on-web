@@ -70,7 +70,7 @@ export async function runUpdate({ config, root, fetchFn = fetch, detect = detect
   for (const row of rows) {
     if (row.kind !== "tiktok" || row.hide || tiktok[row.videoId]) continue;
     try {
-      tiktok[row.videoId] = await fetchTikTok(row.link, row.videoId, p("site/thumbs/tiktok"), fetchFn);
+      tiktok[row.videoId] = await fetchTikTok(row.link, row.videoId, p("site/calendar/thumbs/tiktok"), fetchFn);
       tiktokChanged = true;
     } catch (e) {
       warnings.push(`TikTok ${row.link}: ${e.message}`);
@@ -85,10 +85,10 @@ export async function runUpdate({ config, root, fetchFn = fetch, detect = detect
   }
   const videos = mergeVideos(store, rows, tiktok, { since: config.archiveStart });
   if (videos.length > 0) {
-    await writeJson(p("site/data/videos.json"), videos);
+    await writeJson(p("site/calendar/data/videos.json"), videos);
     console.log(`Site: ${videos.length} videos`);
   } else {
-    warnings.push("Merged list is empty — kept the existing site/data/videos.json");
+    warnings.push("Merged list is empty — kept the existing site/calendar/data/videos.json");
   }
   return { warnings };
 }

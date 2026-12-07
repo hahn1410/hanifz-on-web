@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact & media kit · HanifZ.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Collaborate / Contact &amp; media kit</div>
+    <h1 class="reveal">Let's <span class="accent">talk.</span></h1>
+    <p class="lead reveal d1">Tell me about your project. I usually reply within two working days.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap contact-grid">
+    <form class="form reveal" id="enquiry">
+      <div class="two">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Company<input name="company" autocomplete="organization"></label>
+      </div>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <div class="two">
+        <label>Project type
+          <select name="type">
+            <option>Documentary</option><option>Commissioned film</option><option>Series</option>
+            <option>Social content</option><option>Talk / workshop</option><option>Something else</option>
+          </select>
+        </label>
+        <label>Budget
+          <select name="budget">
+            <option>Not sure yet</option><option>Under RM 5k</option><option>RM 5k – 15k</option>
+            <option>RM 15k – 50k</option><option>RM 50k+</option>
+          </select>
+        </label>
+      </div>
+      <label>Timeline<input name="timeline" placeholder="e.g. shoot in March, deliver by April"></label>
+      <label>About the project<textarea name="message" required placeholder="What's the story, who is it for, and where will it be shown?"></textarea></label>
+      <button class="btn" type="submit" style="justify-self:start">Send enquiry <span class="arrow">↗</span></button>
+      <p class="hint">This opens your email app with the message ready to send.</p>
+    </form>
+
+    <div class="side-stack">
+      <div class="kit-card reveal d1" id="media-kit">
+        <span class="tag">Media kit</span>
+        <h3>Media kit 2026</h3>
+        <p>Everything a producer needs in one PDF.</p>
+        <ul><li>Bio &amp; photos</li><li>Audience &amp; platform numbers</li><li>Selected work</li><li>Rate card &amp; terms</li></ul>
+        <a class="btn" href="downloads/HanifZ-media-kit-2026.pdf" download>Download PDF <span class="arrow">↓</span></a>
+        <p style="margin:14px 0 0"><a href="media-kit.html" target="_blank" rel="noopener" style="color:var(--muted);font-size:14px">or view it in the browser ↗</a></p>
+      </div>
+
+      <div class="direct reveal d2">
+        <span class="tag">Direct</span>
+        <a class="mail" data-email></a>
+        <div class="socials">
+          <a class="icon-btn" href="https://www.instagram.com/khdpnhanif/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a class="icon-btn" href="https://www.youtube.com/@khdpnhanif" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.75 15.5v-7l6 3.5z"/><rect x="1.5" y="4.5" width="21" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <a class="icon-btn" href="https://www.tiktok.com/@khdpnhanif" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.6z"/></svg></a>
+        </div>
+        <p style="color:var(--muted);font-size:14px;margin-top:18px">Based in Penang · available across Malaysia &amp; the region · <span data-clock="short"></span> MYT now</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+</body>
+</html>

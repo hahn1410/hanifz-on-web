@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { groupByDay, monthsToShow, buildMonth } from "../site/js/calendar.js";
+import { groupByDay, monthsToShow, buildMonth } from "../site/calendar/js/calendar.js";
 
 const v = (id, platform, date, publishedAt = `${date}T12:00:00+08:00`) => ({ id, platform, date, publishedAt, url: "", title: "", thumb: "" });
 

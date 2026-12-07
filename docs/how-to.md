@@ -30,4 +30,4 @@ The calendar starts at `archiveStart` in `config.json` (now 2022-06-01). Older v
 - Domain DNS (Hanif's registrar): apex `A` records → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; `www` `CNAME` → `<github-username>.github.io`.
 - Fill `config.json`: `channelId` (starts with UC…) and `sheetCsvUrl` (Sheet → File → Share → Publish to web → CSV).
 - One-off history import: `YT_API_KEY=… node scripts/backfill-youtube.js`, then paste `data/backfill-for-sheet.csv` into the sheet. Delete the API key afterwards.
-- Replace `site/img/hero.svg` with the real photo (and update `index.html`), the About text, contact links, and remove the demo `site/data/videos.json` before the first real run.
+- (Calendar now lives in `site/calendar/`; the portfolio is the site root — see docs/portfolio.md.) Replace `site/calendar/img/hero.svg` with the real photo (and update `index.html`), the About text, contact links, and remove the demo `site/data/videos.json` before the first real run.
