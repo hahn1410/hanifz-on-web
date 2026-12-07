@@ -48,6 +48,9 @@ const ICONS = {
 const CHEV = '<svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m1 1 4 4 4-4"/></svg>';
 
 const page = document.body.dataset.page || "";
+// Pages in a sub-folder (e.g. calendar/) set <body data-base="../"> so menu links still work.
+const BASE = document.body.dataset.base || "";
+const u = (href) => (/^(https?:|mailto:|#|\/)/.test(href) ? href : BASE + href);
 
 function isActive(item) {
   if (item.key === page) return true;
@@ -59,23 +62,23 @@ function renderHeader() {
     const active = isActive(item) ? " active" : "";
     if (item.children) {
       const sub = item.children
-        .map((c) => `<li><a href="${c.href}" class="${c.key === page ? "current" : ""}">${c.label}<small>${c.note || ""}</small></a></li>`)
+        .map((c) => `<li><a href="${u(c.href)}" class="${c.key === page ? "current" : ""}">${c.label}<small>${c.note || ""}</small></a></li>`)
         .join("");
       return `<li class="has-drop${active}"><button type="button" aria-expanded="false">${item.label} ${CHEV}</button><ul class="dropdown">${sub}</ul></li>`;
     }
     const ext = item.external ? ' target="_blank" rel="noopener"' : "";
     const mark = item.external ? ' <span class="ext">↗</span>' : "";
-    return `<li class="${active.trim()}"><a href="${item.href}"${ext}>${item.label}${mark}</a></li>`;
+    return `<li class="${active.trim()}"><a href="${u(item.href)}"${ext}>${item.label}${mark}</a></li>`;
   }).join("");
 
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `
     <div class="wrap nav">
-      <a class="logo" href="index.html" aria-label="HanifZ. home">HanifZ<span>.</span></a>
+      <a class="logo" href="${u("index.html")}" aria-label="HanifZ. home">HanifZ<span>.</span></a>
       <ul class="menu">${items}</ul>
       <div class="nav-right">
-        <a class="btn nav-cta" href="contact.html">Let's talk</a>
+        <a class="btn nav-cta" href="${u("contact.html")}">Let's talk</a>
         <button class="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
     </div>`;
@@ -104,7 +107,7 @@ function socialButtons() {
 
 function renderFooter() {
   const cols = MENU.filter((m) => m.children).map((m) =>
-    `<div><h4>${m.label}</h4><ul>${m.children.map((c) => `<li><a href="${c.href}">${c.label}</a></li>`).join("")}</ul></div>`
+    `<div><h4>${m.label}</h4><ul>${m.children.map((c) => `<li><a href="${u(c.href)}">${c.label}</a></li>`).join("")}</ul></div>`
   );
   const footer = document.createElement("footer");
   footer.className = "site-footer";
@@ -112,7 +115,7 @@ function renderFooter() {
     <div class="wrap">
       <div class="foot-grid">
         <div class="foot-brand">
-          <a class="logo" href="index.html">HanifZ<span>.</span></a>
+          <a class="logo" href="${u("index.html")}">HanifZ<span>.</span></a>
           <p>Documentary filmmaker and visual storyteller from Penang, Malaysia.</p>
           <div class="socials">${socialButtons()}</div>
         </div>
@@ -120,7 +123,7 @@ function renderFooter() {
         <div class="foot-card">
           <b>Working on a story?</b>
           <p>Documentaries, commissioned films and social content for media teams.</p>
-          <a class="small-btn solid" href="contact.html">Get in touch →</a>
+          <a class="small-btn solid" href="${u("contact.html")}">Get in touch →</a>
         </div>
       </div>
       <div class="foot-bottom">

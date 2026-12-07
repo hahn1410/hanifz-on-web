@@ -3,43 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hanif Z. — Vlog Archive</title>
-  <meta name="description" content="Hanif Zulkifli — documentary filmmaker from Penang, Malaysia. Every vlog, day by day.">
-  <meta property="og:title" content="Hanif Z. — Vlog Archive">
-  <meta property="og:description" content="Every vlog, day by day.">
-  <meta property="og:image" content="https://hanifzulkifli.com/calendar/img/hero.jpg">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23141414'/><text x='50%25' y='58%25' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='38' fill='%23fff'>H</text></svg>">
+  <title>Content calendar · HanifZ.</title>
+  <meta name="description" content="Every vlog Hanif Zulkifli has published since June 2022, day by day: YouTube videos, Shorts and TikToks on one calendar.">
+  <link rel="canonical" href="https://hanifzulkifli.com/calendar/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#0c0a09">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HanifZ.">
+  <meta property="og:title" content="Content calendar · HanifZ.">
+  <meta property="og:description" content="Every vlog, day by day: YouTube, Shorts and TikTok since June 2022.">
+  <meta property="og:url" content="https://hanifzulkifli.com/calendar/">
+  <meta property="og:image" content="https://hanifzulkifli.com/img/share/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/main.js"></script>
 </head>
-<body>
+<!-- Shared header, menu and footer come from ../js/main.js; data-base="../" makes its links work from this folder. -->
+<body data-page="calendar" data-base="../">
 
-<header class="hero">
-  <!-- Hero photo: site/calendar/img/hero.jpg (landscape, ~2400px wide). -->
-  <img class="hero-img" src="img/hero.jpg" alt="Hanif walking along a rocky ridge above a bay" fetchpriority="high">
-  <nav class="topbar">
-    <a class="logo" href="../">Hanif Z.</a>
-    <div class="nav">
-      <a class="pill" href="#archive">Vlog archive</a>
-      <a class="pill" href="#about">About me</a>
-      <a class="pill" href="#contact">Get in touch</a>
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="../">Home</a> / Content calendar</div>
+    <h1 class="reveal">Content <span class="accent">calendar.</span></h1>
+    <p class="lead reveal d1">Every vlog since June 2022, day by day. Tap a day to watch it.</p>
+    <div class="cal-actions reveal d2">
+      <a class="btn" href="#archive">Open the archive <span class="arrow">↓</span></a>
+      <a class="btn-ghost" href="../about.html">About me</a>
+      <a class="btn-ghost" href="../contact.html">Get in touch</a>
     </div>
-  </nav>
-  <div class="hero-text">
-    <p class="kicker">Documentary filmmaker · Penang, Malaysia</p>
-    <h1>Stories from<br>the road.</h1>
-    <a class="cta" href="#archive">Open the vlog archive <span aria-hidden="true">→</span></a>
   </div>
-  <p class="caption" id="hero-caption"></p>
-</header>
+</section>
 
 <main class="archive" id="archive">
   <div class="archive-head">
     <div>
-      <h2>Vlog Archive</h2>
+      <div class="tag">Vlog archive</div>
       <div class="legend">
         <span><i class="sw yt"></i>YouTube</span>
         <span><i class="sw short"></i>Short</span>
@@ -48,30 +54,11 @@
         <span><b>✓</b> watched</span>
       </div>
     </div>
-    <p class="stats" id="stats"></p>
+    <p class="cal-stats" id="stats"></p>
   </div>
   <div id="months" aria-live="polite"><p class="loading">Loading the archive…</p></div>
 </main>
 
-<footer class="footer">
-  <section id="about">
-    <h3>About me</h3>
-    <p>Born in a suburb of Penang, Malaysia; studied architecture at UiTM Shah Alam before switching direction to work on visual storytelling. After several years of freelance work, I travel and explore the world.</p>
-    <p>Passionate documentary filmmaker with a deep love for storytelling and the power of visual media. With a keen eye for detail and a strong commitment to capturing authentic narratives, I strive to create thought-provoking films that shed light on important social, cultural, and environmental issues.</p>
-    <h4>Experience</h4>
-    <p>Over the years, I have had the privilege of working on a diverse range of documentary projects, each offering unique insights into the human experience. From exploring the lives of marginalized communities to uncovering untold stories from around the world, my work aims to challenge perspectives and foster empathy among viewers.</p>
-  </section>
-  <section id="contact">
-    <h3>Get in touch</h3>
-    <ul class="links">
-      <li><a href="mailto:mhanifzulkifli@gmail.com">mhanifzulkifli@gmail.com</a></li>
-      <li><a href="https://www.instagram.com/khdpnhanif/" target="_blank" rel="noopener">Instagram — @khdpnhanif</a></li>
-      <li><a href="https://www.youtube.com/@khdpnhanif" target="_blank" rel="noopener">YouTube — Kehadapan Hanif</a></li>
-      <li><a href="https://www.tiktok.com/@khdpnhanif" target="_blank" rel="noopener">TikTok — @khdpnhanif</a></li>
-    </ul>
-  </section>
-  <small>© <span id="year"></span> Hanif Zulkifli</small>
-</footer>
-
+<script src="../js/main.js"></script>
 </body>
 </html>

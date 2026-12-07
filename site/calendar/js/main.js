@@ -46,7 +46,7 @@ function videoCell(day) {
     link,
     el("span", { class: "num" }, String(day.n)),
     el("span", { class: "title" }, main.title || ""),
-    el("span", { class: `tag ${main.platform}` }, LABEL[main.platform]),
+    el("span", { class: `vtag ${main.platform}` }, LABEL[main.platform]),
   );
 
   if (more.length) {
@@ -101,7 +101,8 @@ function monthSection(year, month, byDay, today, first) {
 }
 
 async function main() {
-  document.getElementById("year").textContent = new Date().getFullYear();
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
   const root = document.getElementById("months");
   let videos;
   try {
