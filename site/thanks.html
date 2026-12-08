@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you · HanifZ.</title>
+  <meta name="description" content="Thanks for your order. Your download link is on its way by email.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="digital-kit">
+
+<!-- Stripe sends buyers here after paying: thanks.html?item=<product key from js/products.js> -->
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / <a href="digital-kit.html">Digital kit</a> / Thank you</div>
+    <h1 class="reveal">Thank <span class="accent">you.</span></h1>
+    <p class="lead reveal d1" id="thanks-lead">Your payment went through.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="steps">
+      <div class="step reveal"><h3>Receipt</h3><p>Stripe has emailed your receipt to the address you used at checkout.</p></div>
+      <div class="step reveal d1"><h3>Download link</h3><p>I'll email your download link to that same address, usually within 24 hours.</p></div>
+      <div class="step reveal d2"><h3>Nothing yet?</h3><p>Check your spam or promotions folder first. Still nothing after a day? Email me and I'll sort it out: <a data-email></a></p></div>
+    </div>
+    <div class="cta-row reveal" style="margin-top:40px">
+      <a class="btn" href="digital-kit.html">Back to the digital kit <span class="arrow">→</span></a>
+      <a class="btn-ghost" href="index.html">Home</a>
+    </div>
+  </div>
+</section>
+
+<script src="js/products.js"></script>
+<script>
+  // Name the product the buyer just paid for, if the link told us.
+  (function () {
+    var key = new URLSearchParams(location.search).get("item");
+    var p = key && typeof PRODUCTS !== "undefined" && PRODUCTS[key];
+    if (p) document.getElementById("thanks-lead").textContent =
+      "Your payment for " + p.name + " went through. Your download link is on its way.";
+  })();
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

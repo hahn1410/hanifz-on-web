@@ -4,10 +4,11 @@
    Edit the words, price and FAQ here; the page and the shop card update.
 
    price:   a number in RM (e.g. 25 or 29.90). null = "price coming soon".
-   buyUrl:  leave "" to use DuitNow QR (img/pay/duitnow-qr.png): the Buy
-            button opens a pay-by-QR window, and the buyer emails you the
-            receipt. When your payment gateway is approved, paste its
-            checkout link here and the Buy button goes straight to checkout.
+   buyUrl:  the product's Stripe Payment Link (https://buy.stripe.com/...).
+            The Buy button goes straight to Stripe checkout, and after paying
+            the buyer lands on thanks.html. Links starting "test_" are TEST
+            mode (no real money): swap in the live links before launch.
+            Leave "" to fall back to DuitNow QR (img/pay/duitnow-qr.png).
    DO NOT put the Google Drive link here: this file is public, so anyone
    could open the folder without paying. Send it to buyers after payment.
    ========================================================== */
@@ -18,7 +19,7 @@ const PRODUCTS = {
     name: "HanifZ Cinema Adventure",
     kind: "LUT pack",
     price: 25,
-    buyUrl: "",
+    buyUrl: "https://buy.stripe.com/test_3cI6oH1Cg5C23eqgIT0Ba00",
     image: "img/photos/ride-enfield.jpg",
     imagePos: "50% 60%",
     // YouTube films graded with these looks (id = the part after youtu.be/)
@@ -65,7 +66,7 @@ const PRODUCTS = {
     name: "HanifZ Timeless Lightroom Preset",
     kind: "Lightroom presets",
     price: 25,
-    buyUrl: "",
+    buyUrl: "https://buy.stripe.com/test_7sYeVdgxa7Ka6qC0JV0Ba01",
     image: "img/presets/timeless-05.jpg",
     imagePos: "50% 45%",
     thumb: "img/presets/timeless-01.jpg",
@@ -113,7 +114,7 @@ const PRODUCTS = {
     name: "Photographer Posing Guide",
     kind: "PDF guide",
     price: 29.9,
-    buyUrl: "",
+    buyUrl: "https://buy.stripe.com/test_bJeeVd2GkaWm8yKakv0Ba02",
     image: "img/photos/posing-3.jpg",
     imagePos: "50% 22%",
     thumb: "img/photos/posing-1.jpg",
@@ -174,6 +175,24 @@ const PROOF = {
   // Buyer reviews go on each product as  reviews: [["Quote…", "Name"], …]
 };
 
+/* ---------- checkout wording ----------
+   Products with a buyUrl pay through Stripe; the "Pay" / "Send receipt" steps
+   and the "How do I pay" answer below are swapped in for the DuitNow text. */
+const CHECKOUT = {
+  note: "Secure checkout by Stripe. After paying, I'll email your download link to the address you used at checkout, usually within 24 hours.",
+  steps: {
+    "Pay": ["Pay", "Tap Buy and pay securely through Stripe checkout."],
+    "Send receipt": ["Get your link", "I'll email your download link to the address you used at checkout, usually within 24 hours."],
+  },
+  faq: ["How do I pay and receive it?", "Tap Buy and pay through Stripe's secure checkout. Stripe emails you a receipt, and I'll email your download link to the same address, usually within 24 hours. Nothing after a day? Check your spam folder, then email me."],
+};
+function stepsFor(p) {
+  return p.buyUrl ? p.steps.map((s) => CHECKOUT.steps[s[0]] || s) : p.steps;
+}
+function faqFor(p) {
+  return p.buyUrl ? p.faq.map((f) => (f[0] === CHECKOUT.faq[0] ? CHECKOUT.faq : f)) : p.faq;
+}
+
 /* ---------- helpers ---------- */
 function rm(price) {
   if (price == null) return null;
@@ -195,7 +214,7 @@ function buyHref(p) {
 function buyButton(p, cls = "btn") {
   if (p.price == null) return `<a class="${cls} disabled" aria-disabled="true">Price coming soon</a>`;
   if (!p.buyUrl) return `<button type="button" class="${cls}" data-pay>Buy now · ${rm(p.price)} <span class="arrow">→</span></button>`;
-  return `<a class="${cls}" href="${p.buyUrl}" target="_blank" rel="noopener">Buy now · ${rm(p.price)} <span class="arrow">→</span></a>`;
+  return `<a class="${cls}" href="${p.buyUrl}">Buy now · ${rm(p.price)} <span class="arrow">→</span></a>`;
 }
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
@@ -207,7 +226,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   if (!p) return;
   document.title = `${p.name} · HanifZ.`;
   const priceTxt = rm(p.price) || "RM __";
-  const how = p.buyUrl ? "" : `<p class="buy-note">Pay with DuitNow QR, then send me the receipt by email or WhatsApp. I'll send your download link.</p>`;
+  const how = p.buyUrl ? `<p class="buy-note">${esc(CHECKOUT.note)}</p>` : `<p class="buy-note">Pay with DuitNow QR, then send me the receipt by email or WhatsApp. I'll send your download link.</p>`;
 
   root.innerHTML = `
   <section class="lp-hero">
@@ -289,7 +308,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
     <div class="wrap">
       <div class="tag reveal">How it works</div>
       <h2 class="lp-h2 reveal">Four <span class="accent">steps.</span></h2>
-      <div class="steps">${p.steps.map(([h, t], i) => `<div class="step reveal d${i}"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}</div>
+      <div class="steps">${stepsFor(p).map(([h, t], i) => `<div class="step reveal d${i}"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}</div>
     </div>
   </section>
 
@@ -324,7 +343,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   <section class="section" style="padding-top:0">
     <div class="wrap lp-faq-wrap">
       <div><div class="tag reveal">FAQ</div><h2 class="lp-h2 reveal">Questions.</h2><p class="lp-intro reveal">Something else? <a data-email></a></p></div>
-      <div class="lp-faq">${p.faq.map(([q, a]) => `<details class="reveal"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+      <div class="lp-faq">${faqFor(p).map(([q, a]) => `<details class="reveal"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
     </div>
   </section>
 
