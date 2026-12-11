@@ -1,0 +1,97 @@
+{
+  "slug": "cinema-adventure",
+  "published": true,
+  "order": 1,
+  "name": "HanifZ Cinema Adventure",
+  "kind": "LUT pack",
+  "price": 25,
+  "buyUrl": "https://buy.stripe.com/5kQ4gza9db5Z3Lv3RA18c03",
+  "page": "lut-cinema-adventure.html",
+  "tagline": "12 cinematic LUTs for travel and documentary footage.",
+  "intro": "One-click looks for your video: teal and orange, warm and green tones, desaturated grades and two black-and-white looks. Drop them on your clips and spend your time on the story, not the colour wheels.",
+  "image": "/img/photos/ride-enfield.jpg",
+  "imagePos": "50% 60%",
+  "thumb": "",
+  "thumbPos": "",
+  "shareImage": "/img/share/cinema.jpg",
+  "includes": [
+    "12 LUTs in .cube format",
+    "Teal & orange, warm, green and desaturated looks",
+    "2 black-and-white looks",
+    "A skin-tone look for interviews"
+  ],
+  "problemTitle": "Grading eats your edit time.",
+  "problemPoints": [
+    "Footage straight out of the camera looks flat and grey.",
+    "Matching shots from different cameras and light takes hours.",
+    "Building a look from zero for every project is slow and inconsistent."
+  ],
+  "solution": "Cinema Adventure gives you a set of ready looks to start from. Apply one, adjust exposure and white balance, and your whole timeline has one consistent mood.",
+  "benefits": [
+    {
+      "title": "One-click looks",
+      "text": "Get a cinematic starting point in seconds instead of grading every clip from scratch."
+    },
+    {
+      "title": "A look for every mood",
+      "text": "Teal & orange, warm or green deep blacks, lifted shadows, desaturated and black-and-white."
+    },
+    {
+      "title": "Works in your editor",
+      "text": "Standard .cube files load in Premiere Pro, DaVinci Resolve, Final Cut Pro, CapCut (desktop) and more."
+    },
+    {
+      "title": "Consistent series",
+      "text": "Use the same LUT across episodes so a whole series feels like one piece of work."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Import",
+      "text": "Load the LUTs into your editing app (one-time setup)."
+    },
+    {
+      "title": "Apply & tweak",
+      "text": "Drop a LUT on a clip or adjustment layer, then fine-tune exposure and white balance."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which apps does it work with?",
+      "answer": "Any app that loads .cube LUTs: Premiere Pro, DaVinci Resolve, Final Cut Pro, CapCut desktop, LumaFusion, VN and many others."
+    },
+    {
+      "question": "Does it work with my camera?",
+      "answer": "Yes. These are creative looks, so they work on normal footage from any camera or phone. For log footage, convert to Rec.709 first, then add the look."
+    },
+    {
+      "question": "Can I use it in client work?",
+      "answer": "Yes, use it in your personal and client videos. Please don't resell or share the files themselves."
+    },
+    {
+      "question": "Refunds?",
+      "answer": "Because it's a digital download, sales are final. If a file doesn't work, email me and I'll help."
+    }
+  ],
+  "videos": [
+    {
+      "youtubeId": "u6GMcJSGtAc",
+      "title": "Lopburi: Kingdom of Monkey & Sunflower"
+    },
+    {
+      "youtubeId": "riKRKW7E7mk",
+      "title": "Etnik Tamil Muslim Kadayanallur & Tenkasi"
+    },
+    {
+      "youtubeId": "6y6zry4-bTM",
+      "title": "Story of Mangkuk Tingkat"
+    }
+  ],
+  "gallery": [],
+  "galleryTag": "",
+  "galleryTitle": "",
+  "galleryWide": false,
+  "galleryAlt": "",
+  "samplePages": [],
+  "reviews": []
+}

@@ -1,0 +1,197 @@
+# Pages CMS (app.pagescms.org) — Hanif's shop admin.
+# Each item is one JSON file in content/; saving commits to main and the
+# GitHub workflow rebuilds the shop (scripts/build-shop.js) in about a minute.
+media:
+  input: site/img
+  output: /img
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: safe
+  maxsize: 5MB
+
+content:
+  # ---------------------------------------------------------------- KITS
+  - name: kits
+    label: Digital kits
+    type: collection
+    path: content/kits
+    format: json
+    filename: "{fields.slug}.json"
+    create:
+      label: Add a digital kit
+    view:
+      fields: [name, price, published]
+      primary: name
+      sort: [order, name]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Name, type: string, required: true, description: "e.g. HanifZ Cinema Adventure" }
+      - name: slug
+        label: Short web name
+        type: string
+        required: true
+        pattern: { regex: '^[a-z0-9][a-z0-9-]*$', message: "Lowercase letters, numbers and dashes only, e.g. night-lut" }
+        description: "Used in the page address. Don't change it after the kit is live (old links and the Stripe thank-you page use it)."
+      - { name: published, label: Show on site, type: boolean, default: true }
+      - { name: order, label: Position in shop, type: number, default: 10, description: "Lower numbers show first." }
+      - { name: kind, label: Kind, type: string, required: true, description: "Shown as a tag, e.g. LUT pack, Lightroom presets, PDF guide" }
+      - { name: price, label: Price (RM), type: number, options: { min: 0 }, description: "Leave empty to show 'price coming soon'." }
+      - name: buyUrl
+        label: Stripe payment link
+        type: string
+        pattern: { regex: '^(https://.+)?$', message: "Paste the full https://buy.stripe.com/… link" }
+        description: "Create it in Stripe (live mode) → Payment Links. After payment, redirect to https://hanifzulkifli.com/thanks.html?item=SHORT-WEB-NAME. Leave empty to use DuitNow QR."
+      - { name: tagline, label: Tagline, type: string, required: true, description: "One line under the title." }
+      - { name: intro, label: Intro, type: text }
+      - { name: image, label: Main photo, type: image, required: true, options: { path: uploads } }
+      - { name: imagePos, label: Main photo focus, type: string, description: "Optional. Which part stays in view, e.g. 50% 30% (left-right, top-bottom)." }
+      - { name: thumb, label: Shop card photo, type: image, options: { path: uploads }, description: "Optional. Uses the main photo if empty." }
+      - { name: thumbPos, label: Shop card photo focus, type: string }
+      - { name: shareImage, label: Share preview image, type: image, options: { path: share }, description: "Optional, 1200×630. Shown when the page is shared on WhatsApp/Facebook. Uses the main photo if empty." }
+      - { name: includes, label: What you get, type: string, list: true }
+      - { name: problemTitle, label: The problem (headline), type: string }
+      - { name: problemPoints, label: The problem (points), type: string, list: true }
+      - { name: solution, label: The fix, type: text }
+      - name: benefits
+        label: Key benefits
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{title}" } }
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+      - name: steps
+        label: Steps after buying
+        type: object
+        description: "The Pay and receive-your-link steps are added automatically — only add what they do with it, e.g. Import, Apply."
+        list: { collapsible: { collapsed: true, summary: "{title}" } }
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+      - name: faq
+        label: FAQ
+        type: object
+        description: "'How do I pay and receive it?' is added automatically."
+        list: { collapsible: { collapsed: true, summary: "{question}" } }
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: answer, label: Answer, type: text }
+      - name: videos
+        label: YouTube films using it (optional)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{title}" } }
+        fields:
+          - { name: youtubeId, label: YouTube ID, type: string, description: "The part after youtu.be/ — 11 characters." }
+          - { name: title, label: Title, type: string }
+      - { name: gallery, label: Gallery photos (optional), type: image, options: { path: uploads, multiple: { max: 12 } } }
+      - { name: galleryTag, label: Gallery tag, type: string, description: "e.g. Sample photos" }
+      - { name: galleryTitle, label: Gallery headline, type: string }
+      - { name: galleryWide, label: Wide gallery photos, type: boolean, default: false }
+      - { name: galleryAlt, label: Gallery photo description, type: string, description: "For screen readers, e.g. Photo edited with the Timeless preset" }
+      - name: samplePages
+        label: Sample pages (optional)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{caption}" } }
+        fields:
+          - { name: image, label: Page image, type: image, options: { path: uploads } }
+          - { name: caption, label: Caption, type: string }
+      - name: reviews
+        label: Buyer reviews (optional)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: quote, label: Quote, type: text }
+          - { name: name, label: Name, type: string }
+      - { name: page, label: Page file (advanced), type: string, description: "Leave empty for new kits (it becomes SHORT-WEB-NAME.html). Existing kits keep their old address." }
+
+  # ------------------------------------------------------------- FREEBIES
+  - name: freebies
+    label: Freebies
+    type: collection
+    path: content/freebies
+    format: json
+    filename: "{fields.slug}.json"
+    create:
+      label: Add a freebie
+    view:
+      fields: [name, type, published]
+      primary: name
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - name: slug
+        label: Short web name
+        type: string
+        required: true
+        pattern: { regex: '^[a-z0-9][a-z0-9-]*$', message: "Lowercase letters, numbers and dashes only" }
+      - { name: published, label: Show on site, type: boolean, default: true }
+      - { name: order, label: Position, type: number, default: 10 }
+      - { name: type, label: Type, type: string, description: "Shown on the card, e.g. PDF, LUT, Templates" }
+      - { name: description, label: Short description, type: text }
+      - { name: image, label: Photo (optional), type: image, options: { path: uploads } }
+      - name: icon
+        label: Icon (used when there's no photo)
+        type: select
+        options:
+          values:
+            - { value: pdf, label: PDF / document }
+            - { value: templates, label: Templates }
+            - { value: chat, label: Questions / chat }
+            - { value: lut, label: LUT / colour }
+            - { value: video, label: Video }
+            - { value: audio, label: Audio / music }
+            - { value: file, label: Other file }
+      - name: downloadUrl
+        label: Download link
+        type: string
+        pattern: { regex: '^(https://.+)?$', message: "Paste the full https:// link (e.g. a Google Drive share link)" }
+        description: "Public link to the free file. Leave empty to show 'Coming soon'."
+
+  # ---------------------------------------------------------------- MERCH
+  - name: merch
+    label: Merchandise
+    type: collection
+    path: content/merch
+    format: json
+    filename: "{fields.slug}.json"
+    create:
+      label: Add merchandise
+    view:
+      fields: [name, price, status, published]
+      primary: name
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - name: slug
+        label: Short web name
+        type: string
+        required: true
+        pattern: { regex: '^[a-z0-9][a-z0-9-]*$', message: "Lowercase letters, numbers and dashes only" }
+      - { name: published, label: Show on site, type: boolean, default: true }
+      - { name: order, label: Position, type: number, default: 10 }
+      - { name: type, label: Type, type: string, description: "Shown on the card, e.g. Tee, Cap" }
+      - { name: description, label: Short description, type: text }
+      - { name: image, label: Photo, type: image, options: { path: uploads } }
+      - name: icon
+        label: Icon (used when there's no photo)
+        type: select
+        options:
+          values:
+            - { value: tee, label: T-shirt }
+            - { value: cap, label: Cap }
+            - { value: tote, label: Tote bag }
+            - { value: stickers, label: Stickers }
+            - { value: other, label: Other }
+      - { name: price, label: Price (RM), type: number, options: { min: 0 } }
+      - name: status
+        label: Status
+        type: select
+        default: coming-soon
+        options:
+          values:
+            - { value: available, label: Available }
+            - { value: coming-soon, label: Coming soon }
+            - { value: sold-out, label: Sold out }
+      - name: buyUrl
+        label: Buy link
+        type: string
+        pattern: { regex: '^(https://.+)?$', message: "Paste the full https:// link" }
+        description: "Stripe payment link or Shopee product link. Only used when status is Available."

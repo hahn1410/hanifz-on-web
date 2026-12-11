@@ -1,0 +1,13 @@
+{
+  "slug": "sticker-pack",
+  "published": true,
+  "order": 4,
+  "name": "Sticker Pack",
+  "type": "Stickers",
+  "description": "For your laptop, camera case and hard drives.",
+  "image": "",
+  "icon": "stickers",
+  "price": null,
+  "buyUrl": "",
+  "status": "coming-soon"
+}

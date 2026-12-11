@@ -20,6 +20,27 @@ Row 1 must be exactly: `date | link | title | hide`
 - **Want it to show now?** GitHub → your repo → Actions → "Update archive and deploy" → Run workflow.
 - **Something didn't appear?** Open the latest run in Actions and look for lines starting with `WARNING:` — they say which sheet row was skipped and why.
 
+## Shop: digital kits, freebies, merch (admin panel)
+
+Open **https://app.pagescms.org**, sign in with GitHub, pick **hanifz-on-web**.
+You'll see three sections: Digital kits, Freebies, Merchandise.
+
+- **Add an item:** open a section → **Add …** → fill the form → **Save**.
+  The site updates in about a minute.
+- **Hide an item:** untick **Show on site** and save. Tick it again to bring it back.
+- **Order:** lower **Position** numbers show first.
+- **Photos:** upload in the photo fields (JPG/PNG/WebP, up to 5 MB).
+- **New paid kit:** first create its Payment Link in Stripe (live mode) with
+  *After payment → Redirect* to `https://hanifzulkifli.com/thanks.html?item=SHORT-WEB-NAME`,
+  then paste the link into **Stripe payment link**. No link = DuitNow QR.
+- **Short web name** becomes the page address (e.g. `night-lut` →
+  hanifzulkifli.com/night-lut.html). Don't change it once the kit is live.
+- The "Pay" steps and the "How do I pay" FAQ are added for you.
+- Never paste a **paid** kit's download link anywhere in the admin: the site is public.
+  Freebies' download links are fine (they're meant to be public).
+- Item didn't appear? GitHub → Actions → latest run → look for `WARNING:` lines
+  (e.g. "missing a main photo").
+
 ## Archive start
 
 The calendar starts at `archiveStart` in `config.json` (now 2022-06-01). Older videos stay in the sheet but aren't shown. Ask Claude to change it.

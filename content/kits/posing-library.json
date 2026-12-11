@@ -1,0 +1,109 @@
+{
+  "slug": "posing-library",
+  "published": true,
+  "order": 3,
+  "name": "Photographer Posing Guide",
+  "kind": "PDF guide",
+  "price": 29.9,
+  "buyUrl": "https://buy.stripe.com/8x2dR9ftx6PJ95P4VE18c05",
+  "page": "posing-library.html",
+  "tagline": "A bilingual posing guide for when your subject asks: “What do I do with my hands?”",
+  "intro": "A ready reference of poses to use on shoots, so you can direct people with confidence instead of freezing up behind the camera.",
+  "image": "/img/photos/posing-3.jpg",
+  "imagePos": "50% 22%",
+  "thumb": "/img/photos/posing-1.jpg",
+  "thumbPos": "50% 35%",
+  "shareImage": "/img/share/posing.jpg",
+  "includes": [
+    "Bilingual PDF posing guide",
+    "Works on phone, tablet or printed",
+    "Use it on set as a quick reference"
+  ],
+  "problemTitle": "Stiff poses ruin good light.",
+  "problemPoints": [
+    "Most people don't know how to stand in front of a camera.",
+    "You run out of pose ideas five minutes into the shoot.",
+    "Awkward silence while you think makes your subject even more nervous."
+  ],
+  "solution": "Keep the posing guide open on your phone. Pick a pose, show your subject, and keep the shoot moving while they relax.",
+  "benefits": [
+    {
+      "title": "Never run out of ideas",
+      "text": "A guide full of poses to flip through whenever you're stuck."
+    },
+    {
+      "title": "Direct with confidence",
+      "text": "Show the pose instead of trying to describe it."
+    },
+    {
+      "title": "Bilingual",
+      "text": "Written in two languages, so it's easy to share with your subject."
+    },
+    {
+      "title": "Always with you",
+      "text": "One PDF on your phone, ready on location."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Save it",
+      "text": "Keep it on your phone or tablet, or print the pages you like."
+    },
+    {
+      "title": "Shoot",
+      "text": "Pick a pose, show your subject, take the shot."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who is it for?",
+      "answer": "Beginner and intermediate photographers, content creators, and anyone shooting portraits of friends, couples or clients."
+    },
+    {
+      "question": "What format is it?",
+      "answer": "One PDF file (about 29 MB) that opens on any phone, tablet or computer."
+    },
+    {
+      "question": "Can I share it?",
+      "answer": "Please don't. The licence is for your own use."
+    },
+    {
+      "question": "Refunds?",
+      "answer": "Because it's a digital download, sales are final. If the file doesn't open, email me and I'll help."
+    }
+  ],
+  "videos": [],
+  "gallery": [
+    "/img/photos/posing-1.jpg",
+    "/img/photos/posing-2.jpg",
+    "/img/photos/posing-3.jpg"
+  ],
+  "galleryTag": "",
+  "galleryTitle": "",
+  "galleryWide": false,
+  "galleryAlt": "",
+  "samplePages": [
+    {
+      "image": "/img/posing/sample-single.jpg",
+      "caption": "Single person: kneeling portraits, page 13"
+    },
+    {
+      "image": "/img/posing/sample-couples.jpg",
+      "caption": "Couples: side by side and foreheads together, page 30"
+    }
+  ],
+  "reviews": [
+    {
+      "quote": "Sekarang mudah nak pose sebab dah ada guide. Sebelum ni pening tak tau nak pose banyak-banyak.",
+      "name": "Diyana Azni"
+    },
+    {
+      "quote": "Sebagai seorang model, posing guide ni sangat membantu untuk train badan bagi biasa pose. Berguna sangat.",
+      "name": "Shima Nazeera, model"
+    },
+    {
+      "quote": "Sebelum ni bila outdoor, tak tahu macam mana nak bagi client pose banyak-banyak. Bila ada guide ni, kerja lebih cepat dan idea pun mencurah-curah.",
+      "name": "Ali Wedding Photo"
+    }
+  ]
+}

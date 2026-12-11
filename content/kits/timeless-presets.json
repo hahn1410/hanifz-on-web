@@ -1,0 +1,97 @@
+{
+  "slug": "timeless-presets",
+  "published": true,
+  "order": 2,
+  "name": "HanifZ Timeless Lightroom Preset",
+  "kind": "Lightroom presets",
+  "price": 25,
+  "buyUrl": "https://buy.stripe.com/eVq00j5SX2zt95P5ZI18c04",
+  "page": "lightroom-timeless.html",
+  "tagline": "The Timeless Collection: my photo look for Lightroom mobile and desktop.",
+  "intro": "Give your travel and everyday photos a consistent, timeless look in one tap, on your phone or your computer.",
+  "image": "/img/presets/timeless-05.jpg",
+  "imagePos": "50% 45%",
+  "thumb": "/img/presets/timeless-01.jpg",
+  "thumbPos": "60% 40%",
+  "shareImage": "/img/share/timeless.jpg",
+  "includes": [
+    "DNG files for Lightroom Mobile (free app)",
+    "XMP files for Lightroom Classic & Lightroom desktop",
+    "LRTemplate files for older Lightroom versions",
+    "Install guide"
+  ],
+  "problemTitle": "Your feed doesn't look like one person shot it.",
+  "problemPoints": [
+    "Every photo is edited a little differently, so the feed looks messy.",
+    "Editing each photo by hand takes far too long.",
+    "Most presets only work on desktop, but you edit on your phone."
+  ],
+  "solution": "The Timeless Collection gives you one look you can apply to a whole trip in seconds, on mobile or desktop, so your photos finally look like a set.",
+  "benefits": [
+    {
+      "title": "One-tap edits",
+      "text": "Apply the look and you're 90% done. Adjust exposure to taste."
+    },
+    {
+      "title": "Mobile & desktop",
+      "text": "DNG for the free Lightroom Mobile app, XMP for desktop, and LRTemplate for older versions."
+    },
+    {
+      "title": "A consistent feed",
+      "text": "Use the same preset across a trip and your grid looks like one story."
+    },
+    {
+      "title": "Built on real travel",
+      "text": "Made for the light you meet on the road: sunsets, deserts, streets and sea."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Install",
+      "text": "Follow the guide for mobile (DNG) or desktop (XMP)."
+    },
+    {
+      "title": "Edit",
+      "text": "Pick a photo, apply the preset, adjust exposure. Done."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need a paid Lightroom subscription?",
+      "answer": "No. The DNG version works in the free Lightroom Mobile app. The desktop files need Lightroom Classic or Lightroom desktop."
+    },
+    {
+      "question": "Will it look exactly like your photos?",
+      "answer": "Every photo has different light. The preset gets you most of the way; small exposure and white-balance tweaks finish the job."
+    },
+    {
+      "question": "Can I share the presets?",
+      "answer": "Please don't. The licence is for your own use."
+    },
+    {
+      "question": "Refunds?",
+      "answer": "Because it's a digital download, sales are final. If something doesn't install, email me and I'll help."
+    }
+  ],
+  "videos": [],
+  "gallery": [
+    "/img/presets/timeless-01.jpg",
+    "/img/presets/timeless-02.jpg",
+    "/img/presets/timeless-03.jpg",
+    "/img/presets/timeless-04.jpg",
+    "/img/presets/timeless-05.jpg",
+    "/img/presets/timeless-06.jpg",
+    "/img/presets/timeless-07.jpg",
+    "/img/presets/timeless-08.jpg",
+    "/img/presets/timeless-09.jpg",
+    "/img/presets/timeless-10.jpg",
+    "/img/presets/timeless-11.jpg",
+    "/img/presets/timeless-12.jpg"
+  ],
+  "galleryTag": "Sample photos",
+  "galleryTitle": "Edited with Timeless.",
+  "galleryWide": true,
+  "galleryAlt": "Photo edited with the Timeless preset",
+  "samplePages": [],
+  "reviews": []
+}

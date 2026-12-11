@@ -1,0 +1,11 @@
+{
+  "slug": "sample-lut",
+  "published": true,
+  "order": 4,
+  "name": "Sample LUT",
+  "type": "LUT",
+  "description": "One look from the Cinema Adventure pack, free to try.",
+  "image": "",
+  "icon": "lut",
+  "downloadUrl": ""
+}

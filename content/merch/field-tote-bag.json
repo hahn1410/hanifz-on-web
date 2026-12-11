@@ -1,0 +1,13 @@
+{
+  "slug": "field-tote-bag",
+  "published": true,
+  "order": 3,
+  "name": "Field Tote Bag",
+  "type": "Tote",
+  "description": "Carries a camera, a lens and lunch.",
+  "image": "",
+  "icon": "tote",
+  "price": null,
+  "buyUrl": "",
+  "status": "coming-soon"
+}

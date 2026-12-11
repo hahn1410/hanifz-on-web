@@ -1,167 +1,13 @@
 /* ==========================================================
-   HanifZ. — Digital kit products
-   Each product has its own landing page (e.g. lut-cinema-adventure.html).
-   Edit the words, price and FAQ here; the page and the shop card update.
-
-   price:   a number in RM (e.g. 25 or 29.90). null = "price coming soon".
-   buyUrl:  the product's Stripe Payment Link (https://buy.stripe.com/...).
-            The Buy button goes straight to Stripe checkout, and after paying
-            the buyer lands on thanks.html. Links starting "test_" are TEST
-            mode (no real money): swap in the live links before launch.
-            Leave "" to fall back to DuitNow QR (img/pay/duitnow-qr.png).
-   DO NOT put the Google Drive link here: this file is public, so anyone
-   could open the folder without paying. Send it to buyers after payment.
+   HanifZ. — shop rendering (digital kits, freebies, merch)
+   The items themselves are edited in the admin panel (Pages CMS) and
+   built into js/shop-data.js (PRODUCTS, FREEBIES, MERCH) by
+   scripts/build-shop.js. Load js/shop-data.js before this file.
+   A kit with a Stripe link (buyUrl) sells through Stripe checkout;
+   without one it falls back to DuitNow QR (img/pay/duitnow-qr.png).
+   DO NOT put download (Google Drive) links for paid kits anywhere:
+   the repo is public. Send them to buyers after payment.
    ========================================================== */
-
-const PRODUCTS = {
-  "cinema-adventure": {
-    page: "lut-cinema-adventure.html",
-    name: "HanifZ Cinema Adventure",
-    kind: "LUT pack",
-    price: 25,
-    buyUrl: "https://buy.stripe.com/5kQ4gza9db5Z3Lv3RA18c03",
-    image: "img/photos/ride-enfield.jpg",
-    imagePos: "50% 60%",
-    // YouTube films graded with these looks (id = the part after youtu.be/)
-    videos: [
-      ["u6GMcJSGtAc", "Lopburi: Kingdom of Monkey & Sunflower"],
-      ["riKRKW7E7mk", "Etnik Tamil Muslim Kadayanallur & Tenkasi"],
-      ["6y6zry4-bTM", "Story of Mangkuk Tingkat"],
-    ],
-    tagline: "12 cinematic LUTs for travel and documentary footage.",
-    intro: "One-click looks for your video: teal and orange, warm and green tones, desaturated grades and two black-and-white looks. Drop them on your clips and spend your time on the story, not the colour wheels.",
-    includes: ["12 LUTs in .cube format", "Teal & orange, warm, green and desaturated looks", "2 black-and-white looks", "A skin-tone look for interviews"],
-    problem: {
-      title: "Grading eats your edit time.",
-      points: [
-        "Footage straight out of the camera looks flat and grey.",
-        "Matching shots from different cameras and light takes hours.",
-        "Building a look from zero for every project is slow and inconsistent.",
-      ],
-    },
-    solution: "Cinema Adventure gives you a set of ready looks to start from. Apply one, adjust exposure and white balance, and your whole timeline has one consistent mood.",
-    benefits: [
-      ["One-click looks", "Get a cinematic starting point in seconds instead of grading every clip from scratch."],
-      ["A look for every mood", "Teal & orange, warm or green deep blacks, lifted shadows, desaturated and black-and-white."],
-      ["Works in your editor", "Standard .cube files load in Premiere Pro, DaVinci Resolve, Final Cut Pro, CapCut (desktop) and more."],
-      ["Consistent series", "Use the same LUT across episodes so a whole series feels like one piece of work."],
-    ],
-    steps: [
-      ["Pay", "Tap Buy and pay with DuitNow QR from any banking app or eWallet."],
-      ["Send receipt", "Email or WhatsApp me your payment receipt. I'll reply with the download link for all 12 .cube files."],
-      ["Import", "Load the LUTs into your editing app (one-time setup)."],
-      ["Apply & tweak", "Drop a LUT on a clip or adjustment layer, then fine-tune exposure and white balance."],
-    ],
-    faq: [
-      ["Which apps does it work with?", "Any app that loads .cube LUTs: Premiere Pro, DaVinci Resolve, Final Cut Pro, CapCut desktop, LumaFusion, VN and many others."],
-      ["Does it work with my camera?", "Yes. These are creative looks, so they work on normal footage from any camera or phone. For log footage, convert to Rec.709 first, then add the look."],
-      ["How do I pay and receive it?", "Pay with DuitNow QR (works with Malaysian banking apps and eWallets like Touch 'n Go), then send me the receipt by email or WhatsApp (@mhanifzulkifli). I'll check the payment and reply with your download link."],
-      ["Can I use it in client work?", "Yes, use it in your personal and client videos. Please don't resell or share the files themselves."],
-      ["Refunds?", "Because it's a digital download, sales are final. If a file doesn't work, email me and I'll help."],
-    ],
-  },
-
-  "timeless-presets": {
-    page: "lightroom-timeless.html",
-    name: "HanifZ Timeless Lightroom Preset",
-    kind: "Lightroom presets",
-    price: 25,
-    buyUrl: "https://buy.stripe.com/eVq00j5SX2zt95P5ZI18c04",
-    image: "img/presets/timeless-05.jpg",
-    imagePos: "50% 45%",
-    thumb: "img/presets/timeless-01.jpg",
-    thumbPos: "60% 40%",
-    // Sample photos edited with the presets: family + wildlife, alternating (landscape, shown at 3:2)
-    gallery: ["img/presets/timeless-01.jpg", "img/presets/timeless-02.jpg", "img/presets/timeless-03.jpg", "img/presets/timeless-04.jpg", "img/presets/timeless-05.jpg", "img/presets/timeless-06.jpg", "img/presets/timeless-07.jpg", "img/presets/timeless-08.jpg", "img/presets/timeless-09.jpg", "img/presets/timeless-10.jpg", "img/presets/timeless-11.jpg", "img/presets/timeless-12.jpg"],
-    galleryShape: "wide",
-    galleryTitle: ["Sample photos", "Edited with Timeless."],
-    galleryAlt: "Photo edited with the Timeless preset",
-    tagline: "The Timeless Collection: my photo look for Lightroom mobile and desktop.",
-    intro: "Give your travel and everyday photos a consistent, timeless look in one tap, on your phone or your computer.",
-    includes: ["DNG files for Lightroom Mobile (free app)", "XMP files for Lightroom Classic & Lightroom desktop", "LRTemplate files for older Lightroom versions", "Install guide"],
-    problem: {
-      title: "Your feed doesn't look like one person shot it.",
-      points: [
-        "Every photo is edited a little differently, so the feed looks messy.",
-        "Editing each photo by hand takes far too long.",
-        "Most presets only work on desktop, but you edit on your phone.",
-      ],
-    },
-    solution: "The Timeless Collection gives you one look you can apply to a whole trip in seconds, on mobile or desktop, so your photos finally look like a set.",
-    benefits: [
-      ["One-tap edits", "Apply the look and you're 90% done. Adjust exposure to taste."],
-      ["Mobile & desktop", "DNG for the free Lightroom Mobile app, XMP for desktop, and LRTemplate for older versions."],
-      ["A consistent feed", "Use the same preset across a trip and your grid looks like one story."],
-      ["Built on real travel", "Made for the light you meet on the road: sunsets, deserts, streets and sea."],
-    ],
-    steps: [
-      ["Pay", "Tap Buy and pay with DuitNow QR from any banking app or eWallet."],
-      ["Send receipt", "Email or WhatsApp me your payment receipt. I'll reply with the download link."],
-      ["Install", "Follow the guide for mobile (DNG) or desktop (XMP)."],
-      ["Edit", "Pick a photo, apply the preset, adjust exposure. Done."],
-    ],
-    faq: [
-      ["Do I need a paid Lightroom subscription?", "No. The DNG version works in the free Lightroom Mobile app. The desktop files need Lightroom Classic or Lightroom desktop."],
-      ["Will it look exactly like your photos?", "Every photo has different light. The preset gets you most of the way; small exposure and white-balance tweaks finish the job."],
-      ["How do I pay and receive it?", "Pay with DuitNow QR (works with Malaysian banking apps and eWallets like Touch 'n Go), then send me the receipt by email or WhatsApp (@mhanifzulkifli). I'll check the payment and reply with your download link."],
-      ["Can I share the presets?", "Please don't. The licence is for your own use."],
-      ["Refunds?", "Because it's a digital download, sales are final. If something doesn't install, email me and I'll help."],
-    ],
-  },
-
-  "posing-library": {
-    page: "posing-library.html",
-    name: "Photographer Posing Guide",
-    kind: "PDF guide",
-    price: 29.9,
-    buyUrl: "https://buy.stripe.com/8x2dR9ftx6PJ95P4VE18c05",
-    image: "img/photos/posing-3.jpg",
-    imagePos: "50% 22%",
-    thumb: "img/photos/posing-1.jpg",
-    thumbPos: "50% 35%",
-    gallery: ["img/photos/posing-1.jpg", "img/photos/posing-2.jpg", "img/photos/posing-3.jpg"],
-    samplePages: [
-      ["img/posing/sample-single.jpg", "Single person: kneeling portraits, page 13"],
-      ["img/posing/sample-couples.jpg", "Couples: side by side and foreheads together, page 30"],
-    ],
-    reviews: [
-      ["Sekarang mudah nak pose sebab dah ada guide. Sebelum ni pening tak tau nak pose banyak-banyak.", "Diyana Azni"],
-      ["Sebagai seorang model, posing guide ni sangat membantu untuk train badan bagi biasa pose. Berguna sangat.", "Shima Nazeera, model"],
-      ["Sebelum ni bila outdoor, tak tahu macam mana nak bagi client pose banyak-banyak. Bila ada guide ni, kerja lebih cepat dan idea pun mencurah-curah.", "Ali Wedding Photo"],
-    ],
-    tagline: "A bilingual posing guide for when your subject asks: “What do I do with my hands?”",
-    intro: "A ready reference of poses to use on shoots, so you can direct people with confidence instead of freezing up behind the camera.",
-    includes: ["Bilingual PDF posing guide", "Works on phone, tablet or printed", "Use it on set as a quick reference"],
-    problem: {
-      title: "Stiff poses ruin good light.",
-      points: [
-        "Most people don't know how to stand in front of a camera.",
-        "You run out of pose ideas five minutes into the shoot.",
-        "Awkward silence while you think makes your subject even more nervous.",
-      ],
-    },
-    solution: "Keep the posing guide open on your phone. Pick a pose, show your subject, and keep the shoot moving while they relax.",
-    benefits: [
-      ["Never run out of ideas", "A guide full of poses to flip through whenever you're stuck."],
-      ["Direct with confidence", "Show the pose instead of trying to describe it."],
-      ["Bilingual", "Written in two languages, so it's easy to share with your subject."],
-      ["Always with you", "One PDF on your phone, ready on location."],
-    ],
-    steps: [
-      ["Pay", "Tap Buy and pay with DuitNow QR from any banking app or eWallet."],
-      ["Send receipt", "Email or WhatsApp me your payment receipt. I'll reply with the PDF link."],
-      ["Save it", "Keep it on your phone or tablet, or print the pages you like."],
-      ["Shoot", "Pick a pose, show your subject, take the shot."],
-    ],
-    faq: [
-      ["Who is it for?", "Beginner and intermediate photographers, content creators, and anyone shooting portraits of friends, couples or clients."],
-      ["What format is it?", "One PDF file (about 29 MB) that opens on any phone, tablet or computer."],
-      ["How do I pay and receive it?", "Pay with DuitNow QR (works with Malaysian banking apps and eWallets like Touch 'n Go), then send me the receipt by email or WhatsApp (@mhanifzulkifli). I'll check the payment and reply with your download link."],
-      ["Can I share it?", "Please don't. The licence is for your own use."],
-      ["Refunds?", "Because it's a digital download, sales are final. If the file doesn't open, email me and I'll help."],
-    ],
-  },
-};
 
 const PAY = {
   qr: "img/pay/duitnow-qr.png",
@@ -175,23 +21,30 @@ const PROOF = {
   // Buyer reviews go on each product as  reviews: [["Quote…", "Name"], …]
 };
 
-/* ---------- checkout wording ----------
-   Products with a buyUrl pay through Stripe; the "Pay" / "Send receipt" steps
-   and the "How do I pay" answer below are swapped in for the DuitNow text. */
+/* ---------- payment wording (added to every kit automatically) ---------- */
 const CHECKOUT = {
   note: "Secure checkout by Stripe. After paying, I'll email your download link to the address you used at checkout, usually within 24 hours.",
-  steps: {
-    "Pay": ["Pay", "Tap Buy and pay securely through Stripe checkout."],
-    "Send receipt": ["Get your link", "I'll email your download link to the address you used at checkout, usually within 24 hours."],
-  },
-  faq: ["How do I pay and receive it?", "Tap Buy and pay through Stripe's secure checkout. Stripe emails you a receipt, and I'll email your download link to the same address, usually within 24 hours. Nothing after a day? Check your spam folder, then email me."],
+  stripeSteps: [
+    ["Pay", "Tap Buy and pay securely through Stripe checkout."],
+    ["Get your link", "I'll email your download link to the address you used at checkout, usually within 24 hours."],
+  ],
+  duitnowSteps: [
+    ["Pay", "Tap Buy and pay with DuitNow QR from any banking app or eWallet."],
+    ["Send receipt", "Email or WhatsApp me your payment receipt. I'll reply with your download link."],
+  ],
+  faqQ: "How do I pay and receive it?",
+  stripeFaq: "Tap Buy and pay through Stripe's secure checkout. Stripe emails you a receipt, and I'll email your download link to the same address, usually within 24 hours. Nothing after a day? Check your spam folder, then email me.",
+  duitnowFaq: "Pay with DuitNow QR (works with Malaysian banking apps and eWallets like Touch 'n Go), then send me the receipt by email or WhatsApp (@mhanifzulkifli). I'll check the payment and reply with your download link.",
 };
 function stepsFor(p) {
-  return p.buyUrl ? p.steps.map((s) => CHECKOUT.steps[s[0]] || s) : p.steps;
+  return [...(p.buyUrl ? CHECKOUT.stripeSteps : CHECKOUT.duitnowSteps), ...(p.steps || [])];
 }
 function faqFor(p) {
-  return p.buyUrl ? p.faq.map((f) => (f[0] === CHECKOUT.faq[0] ? CHECKOUT.faq : f)) : p.faq;
+  const faq = (p.faq || []).filter((f) => f[0] !== CHECKOUT.faqQ);
+  faq.splice(Math.min(2, faq.length), 0, [CHECKOUT.faqQ, p.buyUrl ? CHECKOUT.stripeFaq : CHECKOUT.duitnowFaq]);
+  return faq;
 }
+const NUM_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
 /* ---------- helpers ---------- */
 function rm(price) {
@@ -216,7 +69,7 @@ function buyButton(p, cls = "btn") {
   if (!p.buyUrl) return `<button type="button" class="${cls}" data-pay>Buy now · ${rm(p.price)} <span class="arrow">→</span></button>`;
   return `<a class="${cls}" href="${p.buyUrl}">Buy now · ${rm(p.price)} <span class="arrow">→</span></a>`;
 }
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /* ---------- landing page ---------- */
 (function renderProduct() {
@@ -307,7 +160,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   <section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="tag reveal">How it works</div>
-      <h2 class="lp-h2 reveal">Four <span class="accent">steps.</span></h2>
+      <h2 class="lp-h2 reveal">${NUM_WORDS[stepsFor(p).length] || stepsFor(p).length} <span class="accent">step${stepsFor(p).length === 1 ? "" : "s"}.</span></h2>
       <div class="steps">${stepsFor(p).map(([h, t], i) => `<div class="step reveal d${i}"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}</div>
     </div>
   </section>
@@ -404,4 +257,52 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
       <div class="body"><h3><a href="${p.page}">${esc(p.name)}</a></h3><p>${esc(p.tagline)}</p>
         <div class="row"><span class="price${p.price == null ? " ph" : ""}">${rm(p.price) || "RM __"}</span><a class="small-btn solid" href="${p.page}">View →</a></div></div>
     </article>`).join("");
+})();
+
+/* ---------- freebies and merch cards ---------- */
+const CARD_ICONS = {
+  templates: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/>',
+  pdf: '<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 12h8M9 16h8"/>',
+  chat: '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+  lut: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" opacity=".35"/>',
+  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
+  audio: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  file: '<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/>',
+  tee: '<path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+  cap: '<path d="M3 15a9 9 0 0 1 18 0zM12 6V4M21 15h2"/>',
+  tote: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  stickers: '<path d="M4 4h16v10l-6 6H4z"/><path d="M14 20v-6h6"/>',
+  other: '<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/>',
+};
+function cardThumb(item, badge) {
+  const pic = item.image
+    ? `<img src="${esc(item.image)}" alt="" loading="lazy">`
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">${CARD_ICONS[item.icon] || CARD_ICONS.file}</svg>`;
+  return `<div class="thumb${item.image ? " photo" : ""}"><span class="badge pill">${esc(badge)}</span>${pic}</div>`;
+}
+function emptyNote(what) {
+  return `<p class="lead" style="grid-column:1/-1">New ${what} coming soon.</p>`;
+}
+(function renderFreebies() {
+  const root = document.getElementById("freebie-cards");
+  if (!root || typeof FREEBIES === "undefined") return;
+  root.innerHTML = FREEBIES.length ? FREEBIES.map((f, i) => `
+    <article class="card reveal d${i % 3}">${cardThumb(f, "Free" + (f.type ? " · " + f.type : ""))}
+      <div class="body"><h3>${esc(f.name)}</h3><p>${esc(f.description)}</p>
+      <div class="row"><span class="price">Free</span>${f.downloadUrl
+        ? `<a class="small-btn solid" href="${esc(f.downloadUrl)}" target="_blank" rel="noopener">Download ↓</a>`
+        : `<span class="small-btn disabled">Coming soon</span>`}</div></div></article>`).join("") : emptyNote("freebies");
+})();
+(function renderMerch() {
+  const root = document.getElementById("merch-cards");
+  if (!root || typeof MERCH === "undefined") return;
+  root.innerHTML = MERCH.length ? MERCH.map((m, i) => {
+    const btn = m.status === "sold-out" ? `<span class="small-btn disabled">Sold out</span>`
+      : m.status === "available" && m.buyUrl ? `<a class="small-btn solid" href="${esc(m.buyUrl)}" target="_blank" rel="noopener">Buy →</a>`
+      : `<span class="small-btn disabled">Coming soon</span>`;
+    return `
+    <article class="card reveal d${i % 3}">${cardThumb(m, m.type || "Merch")}
+      <div class="body"><h3>${esc(m.name)}</h3><p>${esc(m.description)}</p>
+      <div class="row"><span class="price${m.price == null ? " ph" : ""}">${rm(m.price) || "RM __"}</span>${btn}</div></div></article>`;
+  }).join("") : emptyNote("merch");
 })();
